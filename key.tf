@@ -11,5 +11,5 @@ resource "azurerm_app_configuration_key" "main" {
   locked                 = each.value.locked
   tags                   = each.value.tags
 
-  depends_on = [time_sleep.wait_for_rbac_propagation]
+  depends_on = [time_sleep.wait_for_rbac_propagation, azurerm_private_endpoint.main]
 }

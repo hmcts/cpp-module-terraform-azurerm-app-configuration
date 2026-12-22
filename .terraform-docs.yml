@@ -3,7 +3,7 @@
 settings:
   hide-empty: true
 
-formatter: "md"
+formatter: "markdown document"
 
 output:
   file: README.md

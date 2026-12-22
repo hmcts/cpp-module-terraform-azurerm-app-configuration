@@ -1,0 +1,65 @@
+package test
+
+import (
+	"path/filepath"
+	"testing"
+
+	"github.com/gruntwork-io/terratest/modules/terraform"
+	test_structure "github.com/gruntwork-io/terratest/modules/test-structure"
+	"github.com/stretchr/testify/assert"
+)
+
+func TestTerraformAzureAppConfigurationWithKeysFeatureFlagsAndPrivateEndpoint(t *testing.T) {
+	copyRoot := test_structure.CopyTerraformFolderToTemp(t, "../..", ".")
+	terraformDir := filepath.Join(copyRoot, "example")
+	planFilePath := filepath.Join(terraformDir, "plan_app_configuration.out")
+
+	terraformOptions := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
+		TerraformDir: terraformDir,
+		Upgrade:      true,
+		VarFiles:     []string{"for_terratest.tfvars"},
+		PlanFilePath: planFilePath,
+	})
+
+	terraform.InitAndPlanAndShowWithStruct(t, terraformOptions)
+	defer terraform.Destroy(t, terraformOptions)
+
+	terraform.InitAndApply(t, terraformOptions)
+
+	storeName          := terraform.Output(t, terraformOptions, "app_configuration_name")
+	storeEndpoint      := terraform.Output(t, terraformOptions, "app_configuration_endpoint")
+	storeSku           := terraform.Output(t, terraformOptions, "app_configuration_sku")
+	storePublicAccess  := terraform.Output(t, terraformOptions, "app_configuration_public_network_access")
+	keysOutput         := terraform.OutputMap(t, terraformOptions, "keys")
+	featureFlagsOutput := terraform.OutputMap(t, terraformOptions, "feature_flags")
+	roleAssignmentIds  := terraform.OutputMap(t, terraformOptions, "role_assignment_ids")
+	privateEndpoints   := terraform.OutputMap(t, terraformOptions, "private_endpoints")
+	privateDnsZoneId   := terraform.Output(t, terraformOptions, "private_dns_zone_id")
+
+	// Store assertions
+	assert.NotEmpty(t, storeName)
+	assert.NotEmpty(t, storeEndpoint)
+	assert.Equal(t, "standard", storeSku)
+	assert.Equal(t, "Enabled", storePublicAccess)
+
+	// Key-value assertions
+	assert.Len(t, keysOutput, 2)
+	assert.Contains(t, keysOutput, "database_connection")
+	assert.Contains(t, keysOutput, "api_timeout")
+
+	// Feature flag assertions
+	assert.Len(t, featureFlagsOutput, 2)
+	assert.Contains(t, featureFlagsOutput, "dark_mode")
+	assert.Contains(t, featureFlagsOutput, "beta_ui")
+
+	// Role assignment assertions: auto-assigned Data Owner for the deploying principal
+	assert.NotEmpty(t, roleAssignmentIds)
+	assert.Contains(t, roleAssignmentIds, "__current_principal_data_owner")
+
+	// Private endpoint assertions
+	assert.Len(t, privateEndpoints, 1)
+	assert.Contains(t, privateEndpoints, "0")
+
+	// Private DNS zone assertion
+	assert.NotEmpty(t, privateDnsZoneId)
+}

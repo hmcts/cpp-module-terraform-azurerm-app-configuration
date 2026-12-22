@@ -1,4 +1,4 @@
-name: CCP App Configuration
+name: CPP Azure Service Bus Namespace
 trigger: none
 pr:
   - main
@@ -14,7 +14,7 @@ resources:
 extends:
   template: pipelines/terratest.yaml@cppAzureDevOpsTemplates
   parameters:
-    agentPool: "MDV-ADO-AGENTS-01"
+    agentPool: "ubuntu-ado-agents-mdv"
     azureServiceConnection: "ado_nonlive_workload_identity"
     terratestTimeout: "30"
-    tfversion: 1.9.5
+    tfversion: "1.14.6"

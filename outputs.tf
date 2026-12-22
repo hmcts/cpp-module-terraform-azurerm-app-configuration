@@ -217,5 +217,3 @@ output "role_assignment_ids" {
   description = "Map of input key => role assignment ID."
   value       = { for k, v in azurerm_role_assignment.main : k => v.id }
 }
-
-

@@ -187,11 +187,54 @@ variable "role_assignments" {
   default = {}
 }
 
-variable "ai_hub_private_endpoints" {
-  description = "List of private endpoints (internal + external)"
+variable "app_config_private_endpoint" {
+  description = "Private endpoints to attach to the App Configuration store."
   type = list(object({
-    private_dns_zone_ids            = list(string)
-    subnet_id                       = string
-    private_dns_resource_group_name = string
+    resource_group_name  = string
+    subnet_id            = string
+    private_dns_zone_ids = list(string)
   }))
+  default = []
+}
+
+variable "keys" {
+  description = "Key-value pairs to create in the store, keyed by an arbitrary label."
+  type = map(object({
+    key                 = string
+    label               = optional(string)
+    type                = optional(string, "kv")
+    content_type        = optional(string)
+    value               = optional(string)
+    vault_key_reference = optional(string)
+    locked              = optional(bool, false)
+    tags                = optional(map(string), {})
+  }))
+  default = {}
+}
+
+variable "feature_flags" {
+  description = "Feature flags to create in the store, keyed by an arbitrary label."
+  type = map(object({
+    name                    = string
+    key                     = optional(string)
+    label                   = optional(string)
+    description             = optional(string)
+    enabled                 = optional(bool, true)
+    locked                  = optional(bool, false)
+    percentage_filter_value = optional(number)
+    tags                    = optional(map(string), {})
+    targeting_filter = optional(object({
+      default_rollout_percentage = number
+      users                      = optional(list(string), [])
+      groups = optional(list(object({
+        name               = string
+        rollout_percentage = number
+      })), [])
+    }))
+    timewindow_filter = optional(object({
+      start = optional(string)
+      end   = optional(string)
+    }))
+  }))
+  default = {}
 }

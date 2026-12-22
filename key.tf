@@ -11,6 +11,5 @@ resource "azurerm_app_configuration_key" "main" {
   locked                 = each.value.locked
   tags                   = each.value.tags
 
-  # Data-plane writes need the RBAC role to have propagated
-  depends_on = [azurerm_role_assignment.main]
+  depends_on = [time_sleep.wait_for_rbac_propagation]
 }

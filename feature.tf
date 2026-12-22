@@ -5,7 +5,7 @@ resource "azurerm_app_configuration_feature" "main" {
   for_each = var.feature_flags
 
   configuration_store_id  = azurerm_app_configuration.main.id
-  name                    = each.value.name
+  name                    = each.key
   key                     = each.value.key
   label                   = each.value.label
   description             = each.value.description

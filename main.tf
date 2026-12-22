@@ -77,7 +77,7 @@ resource "azurerm_private_endpoint" "main" {
   resource_group_name = each.value.resource_group_name
   location            = var.location
   subnet_id           = each.value.subnet_id
-
+  tags = var.tags
 
   private_service_connection {
     name                           = "${var.name}-psc-${each.key}"

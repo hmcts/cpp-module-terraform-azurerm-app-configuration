@@ -230,13 +230,12 @@ Default: `""`
 
 ### <a name="input_feature_flags"></a> [feature\_flags](#input\_feature\_flags)
 
-Description: Feature flags to create in the store, keyed by an arbitrary label.
+Description: Feature flags to create in the store. The map key is the feature flag name (e.g. "maintenance-mode").
 
 Type:
 
 ```hcl
 map(object({
-    name                    = string
     key                     = optional(string)
     label                   = optional(string)
     description             = optional(string)
@@ -280,13 +279,12 @@ Default: `null`
 
 ### <a name="input_keys"></a> [keys](#input\_keys)
 
-Description: Key-value pairs to create in the store, keyed by an arbitrary label.
+Description: Key-value pairs to create in the store. The map key is the App Configuration key name (e.g. "App:EnvironmentName").
 
 Type:
 
 ```hcl
 map(object({
-    key                 = string
     label               = optional(string)
     type                = optional(string, "kv")
     content_type        = optional(string)

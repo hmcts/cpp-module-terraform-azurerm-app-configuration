@@ -2,7 +2,7 @@ resource "azurerm_app_configuration_key" "main" {
   for_each = var.keys
 
   configuration_store_id = azurerm_app_configuration.main.id
-  key                    = each.value.key
+  key                    = each.key
   label                  = each.value.label
   type                   = each.value.type
   content_type           = each.value.type == "kv" ? each.value.content_type : null

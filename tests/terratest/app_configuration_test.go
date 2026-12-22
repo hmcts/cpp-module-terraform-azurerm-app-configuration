@@ -46,13 +46,13 @@ func TestTerraformAzureAppConfigurationWithKeysFeatureFlagsAndPrivateEndpoint(t 
 
 	// Key-value assertions
 	assert.Len(t, keysOutput, 2)
-	assert.Contains(t, keysOutput, "database_connection")
-	assert.Contains(t, keysOutput, "api_timeout")
+	assert.Contains(t, keysOutput, "Database:ConnectionString")
+	assert.Contains(t, keysOutput, "Api:Timeout")
 
 	// Feature flag assertions
 	assert.Len(t, featureFlagsOutput, 2)
-	assert.Contains(t, featureFlagsOutput, "dark_mode")
-	assert.Contains(t, featureFlagsOutput, "beta_ui")
+	assert.Contains(t, featureFlagsOutput, "dark-mode")
+	assert.Contains(t, featureFlagsOutput, "beta-ui")
 
 	// Role assignment assertions: auto-assigned Data Owner for the deploying principal
 	assert.NotEmpty(t, roleAssignmentIds)

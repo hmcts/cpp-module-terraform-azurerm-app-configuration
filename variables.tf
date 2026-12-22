@@ -198,9 +198,8 @@ variable "app_config_private_endpoint" {
 }
 
 variable "keys" {
-  description = "Key-value pairs to create in the store, keyed by an arbitrary label."
+  description = "Key-value pairs to create in the store. The map key is the App Configuration key name (e.g. \"App:EnvironmentName\")."
   type = map(object({
-    key                 = string
     label               = optional(string)
     type                = optional(string, "kv")
     content_type        = optional(string)
@@ -213,9 +212,8 @@ variable "keys" {
 }
 
 variable "feature_flags" {
-  description = "Feature flags to create in the store, keyed by an arbitrary label."
+  description = "Feature flags to create in the store. The map key is the feature flag name (e.g. \"maintenance-mode\")."
   type = map(object({
-    name                    = string
     key                     = optional(string)
     label                   = optional(string)
     description             = optional(string)

@@ -1,4 +1,4 @@
-name: CPP Azure Service Bus Namespace
+name: CPP Azure App Configuration Module
 trigger: none
 pr:
   - main
@@ -17,4 +17,4 @@ extends:
     agentPool: "ubuntu-ado-agents-mdv"
     azureServiceConnection: "ado_nonlive_workload_identity"
     terratestTimeout: "30"
-    tfversion: "1.14.6"
+    tfversion: "1.11.3"

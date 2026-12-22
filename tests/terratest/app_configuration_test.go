@@ -10,6 +10,8 @@ import (
 )
 
 func TestTerraformAzureAppConfigurationWithKeysFeatureFlagsAndPrivateEndpoint(t *testing.T) {
+	t.Parallel()
+
 	copyRoot := test_structure.CopyTerraformFolderToTemp(t, "../..", ".")
 	terraformDir := filepath.Join(copyRoot, "example")
 	planFilePath := filepath.Join(terraformDir, "plan_app_configuration.out")

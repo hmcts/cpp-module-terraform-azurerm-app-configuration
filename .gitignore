@@ -9,6 +9,7 @@ terraform.tfvars
 
 # Terraform directory
 .terraform/
+.terraform.lock.hcl
 terraform.tfstate.d/
 logs/
 

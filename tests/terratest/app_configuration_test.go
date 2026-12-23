@@ -44,7 +44,7 @@ func TestTerraformAzureAppConfigurationWithKeysFeatureFlagsAndPrivateEndpoint(t 
 	assert.Equal(t, "standard", storeSku)
 	assert.Equal(t, "Enabled", storePublicAccess)
 
-	// Key-value assertions
+	// Key-value assertions — reachable via public endpoint (no PE attached)
 	assert.Len(t, keysOutput, 2)
 	assert.Contains(t, keysOutput, "Database:ConnectionString")
 	assert.Contains(t, keysOutput, "Api:Timeout")
@@ -54,14 +54,13 @@ func TestTerraformAzureAppConfigurationWithKeysFeatureFlagsAndPrivateEndpoint(t 
 	assert.Contains(t, featureFlagsOutput, "dark-mode")
 	assert.Contains(t, featureFlagsOutput, "beta-ui")
 
-	// Role assignment assertions: auto-assigned Data Owner for the deploying principal
+	// Role assignment: Data Owner auto-assigned to the deploying principal
 	assert.NotEmpty(t, roleAssignmentIds)
 	assert.Contains(t, roleAssignmentIds, "__current_principal_data_owner")
 
-	// Private endpoint assertions
-	assert.Len(t, privateEndpoints, 1)
-	assert.Contains(t, privateEndpoints, "0")
+	// No PE when public_network_access = "Enabled" (servicebus pattern)
+	assert.Empty(t, privateEndpoints)
 
-	// Private DNS zone assertion
+	// DNS zone is always provisioned in the example (supports both public and private modes)
 	assert.NotEmpty(t, privateDnsZoneId)
 }

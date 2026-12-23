@@ -51,7 +51,7 @@ module "app_configuration" {
   keys          = var.keys
   feature_flags = var.feature_flags
 
-  app_config_private_endpoint = [
+  app_config_private_endpoint = var.public_network_access == "Enabled" ? [] : [
     {
       resource_group_name  = azurerm_resource_group.test.name
       subnet_id            = azurerm_subnet.test.id

@@ -5,7 +5,7 @@ resource "azurerm_app_configuration_feature" "main" {
   for_each = var.feature_flags
 
   configuration_store_id  = azurerm_app_configuration.main.id
-  name                    = each.key
+  name                    = try(each.value.name, each.key)
   key                     = each.value.key
   label                   = each.value.label
   description             = each.value.description
@@ -36,6 +36,10 @@ resource "azurerm_app_configuration_feature" "main" {
       start = timewindow_filter.value.start
       end   = timewindow_filter.value.end
     }
+  }
+
+  lifecycle {
+    ignore_changes = [enabled]
   }
 
   depends_on = [time_sleep.wait_for_rbac_propagation, azurerm_private_endpoint.main]

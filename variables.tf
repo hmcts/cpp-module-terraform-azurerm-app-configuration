@@ -212,8 +212,9 @@ variable "keys" {
 }
 
 variable "feature_flags" {
-  description = "Feature flags to create in the store. The map key is the feature flag name (e.g. \"maintenance-mode\")."
+  description = "Feature flags to create in the store. The map key is used as the resource identifier; set 'name' to override the actual flag name (required when the key is a composite like 'STE01/my-flag')."
   type = map(object({
+    name                    = optional(string)
     key                     = optional(string)
     label                   = optional(string)
     description             = optional(string)
